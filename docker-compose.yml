@@ -1,0 +1,33 @@
+services:
+  frontend:
+    build: ./client
+    stdin_open: true
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - mern-app
+
+  backend:
+    build: ./server
+    ports:
+      - "5000:5000"
+    networks:
+      - mern-app
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6
+    volumes:
+      - mongodb:/data/db
+    networks:
+      - mern-app
+
+volumes:
+  mongodb:
+
+networks:
+  mern-app:
+    driver: bridge

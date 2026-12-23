@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-    baseURL: 'http://54.226.126.255:5000/api',
+    baseURL: 'http://16.170.168.104:5000/api',
 })
 
 export const insertMovie = payload => api.post(`/movie`, payload)
